@@ -1,0 +1,56 @@
+      analytics-service:
+        build: ./analytics-service
+        ports:
+          - "9005:9005"
+        depends_on:
+          - eureka-server
+        environment:
+          - SPRING_PROFILES_ACTIVE=default
+    budget-service:
+      build: ./budget-service
+      ports:
+        - "9004:9004"
+      depends_on:
+        - eureka-server
+      environment:
+        - SPRING_PROFILES_ACTIVE=default
+  expense-service:
+    build: ./expense-service
+    ports:
+      - "9003:9003"
+    depends_on:
+      - eureka-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+version: '3.8'
+services:
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - eureka-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "9001:9001"
+    depends_on:
+      - eureka-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+  user-service:
+    build: ./user-service
+    ports:
+      - "9002:9002"
+    depends_on:
+      - eureka-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
